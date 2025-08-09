@@ -1,0 +1,35 @@
+# Tokenización, identificación y embeddings con spaCy
+# Instala spaCy si no está instalado
+import sys
+import subprocess
+
+try:
+    import spacy
+except ImportError:
+    subprocess.check_call([sys.executable, "-m", "pip", "install", "spacy"])
+    import spacy
+
+# Asegúrate de que el modelo esté instalado
+try:
+    spacy.load("es_core_news_md")
+except OSError:
+    subprocess.check_call([sys.executable, "-m", "spacy", "download", "es_core_news_md"])
+
+# Carga el modelo de español con vectores
+nlp = spacy.load("es_core_news_md")
+
+frase = input("Escribe aqui una frase:")
+doc = nlp(frase)
+
+print("\nTokens e identificadores:")
+for i, token in enumerate(doc):
+ print(f"Índice: {i} | Token: '{token.text}' - Identificador: {token.lemma_} | ID numérico: {token.orth}")
+
+print("\nVisualización de tokens:")
+print(" | ".join([token.text for token in doc]))
+
+# Selecciona un token para mostrar su embedding
+indice = int(input(f"\nElige el índice del token para ver su embedding (0 a {len(doc)-1}): "))
+token = doc[indice]
+print(f"\nEmbedding del token '{token.text}':\n{token.vector}")
+print(f"\nDimensiones del embedding: {token.vector.shape[0]}")
